@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Netflix Clone</title>
+  <style>
+    /* Estilos globales y de layout */
+    body {
+      margin: 0;
+      font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+      background: #141414;
+      color: white;
+      padding-top: 70px;
+    }
+
+    /* Header y Navegación */
+    header {
+      background: #000;
+      padding: 10px 50px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: fixed;
+      width: 100%;
+      top: 0;
+      left: 0;
+      z-index: 1000;
+    }
+
+    .logo {
+      font-size: 2em;
+      font-weight: bold;
+      color: #E50914;
+    }
+
+    nav {
+      display: flex;
+      gap: 20px;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      font-size: 16px;
+      transition: color 0.3s;
+    }
+
+    nav a:hover {
+      color: #b3b3b3;
+    }
+
+    /* Estilos del Carrusel Principal (Hero) */
+    .hero-carousel {
+      height: 85vh;
+      overflow: hidden;
+      position: relative;
+    }
+    
+    .carousel-track {
+      display: flex;
+      width: 100%;
+      height: 100%;
+      transition: transform 1s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+    
+    .carousel-slide {
+      flex-shrink: 0;
+      width: 100%;
+      height: 100%;
+    }
+
+    .carousel-slide img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    
+    .carousel-indicators {
+      position: absolute;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 12px;
+      z-index: 1;
+    }
+    
+    .indicator {
+      width: 10px;
+      height: 10px;
+      background: rgba(255, 255, 255, 0.5);
+      border-radius: 50%;
+      cursor: pointer;
+      transition: background 0.4s ease, transform 0.4s ease;
+    }
+    
+    .indicator.active {
+      background: #E50914;
+      transform: scale(1.4);
+    }
+
+    /* Filas de Contenido (Carruseles horizontales) */
+    .content-row {
+      margin-bottom: 40px;
+      padding: 0 50px;
+    }
+
+    .content-row h2 {
+      font-size: 1.5em;
+      margin-bottom: 15px;
+    }
+
+    .media-carousel {
+      display: flex;
+      gap: 15px;
+      overflow-x: scroll;
+      padding-bottom: 15px;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .media-carousel::-webkit-scrollbar {
+      display: none;
+    }
+
+    .media-carousel a {
+      flex-shrink: 0;
+      width: 200px;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      position: relative;
+    }
+
+    .media-carousel a:hover {
+      transform: scale(1.08);
+      z-index: 10;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+    }
+
+    .media-carousel img {
+      width: 100%;
+      border-radius: 5px;
+      display: block;
+    }
+
+    /* Media Queries para Responsive Design */
+    @media (max-width: 768px) {
+      header {
+        padding: 10px 20px;
+      }
+      .content-row {
+        padding: 0 20px;
+      }
+      .media-carousel a {
+        width: 150px;
+      }
+      nav {
+        display: none;
+        flex-direction: column;
+        position: absolute;
+        top: 60px;
+        right: 0;
+        background: #111;
+        width: 200px;
+        padding: 20px;
+        z-index: 999;
+      }
+      nav.show {
+        display: flex;
+      }
+      .hamburger {
+        display: flex;
+        flex-direction: column;
+        cursor: pointer;
+      }
+      .hamburger span {
+        background: white;
+        height: 3px;
+        width: 25px;
+        margin: 4px;
+        border-radius: 5px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo">NETFLIX</div>
+    <div class="hamburger" onclick="toggleMenu()">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+    <nav id="menu">
+      <a href="#">Inicio</a>
+      <a href="#series">Series</a>
+      <a href="#peliculas">Películas</a>
+      <a href="#documentales">Documentales</a>
+    </nav>
+  </header>
+
+  <main class="hero-carousel">
+    <div class="carousel-track">
+        <div class="carousel-slide"><img src="accion 4.jpg" alt="Póster de película de acción"></div>
+        <div class="carousel-slide"><img src="terro2.jpg" alt="Póster de película de terror"></div>
+        <div class="carousel-slide"><img src="comedia1.jpg" alt="Póster de película de comedia"></div>
+        <div class="carousel-slide"><img src="romance1.jpg" alt="Póster de película de drama"></div>
+    </div>
+    <div class="carousel-indicators">
+        <div class="indicator active"></div>
+        <div class="indicator"></div>
+        <div class="indicator"></div>
+        <div class="indicator"></div>
+    </div>
+  </main>
+
+  <section class="content-row" id="series">
+    <h2>Series de Acción</h2>
+    <div class="media-carousel">
+        <a href=""><img src="series de accion 1.jpg" alt="Serie de acción 1"></a>
+        <a href=""><img src="serie accion 2.jpg" alt="Serie de acción 2"></a>
+        <a href=""><img src="serie accion4.webp" alt="Serie de acción 3"></a>
+        <a href=""><img src="serie accion3.jpg" alt="Serie de acción 4"></a>
+    </div>
+  </section>
+
+  <section class="content-row">
+    <h2>Series de Comedia</h2>
+    <div class="media-carousel">
+        <a href=""><img src="serie comedia 1.jpg" alt="Serie de comedia 1"></a>
+        <a href=""><img src="serie comedia 2.jpeg" alt="Serie de comedia 2"></a>
+        <a href=""><img src="serie comedia 3.jpg" alt="Serie de comedia 3"></a>
+        <a href=""><img src="serie comedia 4.webp" alt="Serie de comedia 4"></a>
+    </div>
+  </section>
+  
+  <section class="content-row">
+    <h2>Series de Drama</h2>
+    <div class="media-carousel">
+        <a href=""><img src="serie romance 1.webp" alt="Serie de drama 1"></a>
+        <a href=""><img src="serie romance 2.jpg" alt="Serie de drama 2"></a>
+        <a href=""><img src="serie romantico 3.jpg" alt="Serie de drama 3"></a>
+        <a href=""><img src="serie romantico 4.jpg" alt="Serie de drama 4"></a>
+    </div>
+  </section>
+  
+  <section class="content-row">
+    <h2>Series de Terror</h2>
+    <div class="media-carousel">
+        <a href=""><img src="serie terror 1.jpg" alt="Serie de terror 1"></a>
+        <a href=""><img src="serie terror 2.jpg" alt="Serie de terror 2"></a>
+        <a href=""><img src="serie terror 3.jfif" alt="Serie de terror 3"></a>
+        <a href=""><img src="serie terror 4.jpg" alt="Serie de terror 4"></a>
+    </div>
+  </section>
+
+  <section class="content-row" id="peliculas">
+    <h2>Películas de Acción</h2>
+    <div class="media-carousel">
+        <a href=""><img src="accion1.jpg" alt="Película de acción 1"></a>
+        <a href=""><img src="accion2.jpg" alt="Película de acción 2"></a>
+        <a href=""><img src="accion 3.jpg" alt="Película de acción 3"></a>
+        <a href=""><img src="accion 4.jpg" alt="Película de acción 4"></a>
+    </div>
+  </section>
+
+  <section class="content-row">
+    <h2>Películas de Comedia</h2>
+    <div class="media-carousel">
+        <a href=""><img src="comedia1.jpg" alt="Película de comedia 1"></a>
+        <a href=""><img src="comedia2.webp" alt="Película de comedia 2"></a>
+        <a href=""><img src="comedia 3.webp" alt="Película de comedia 3"></a>
+        <a href=""><img src="comedia 4.jpg" alt="Película de comedia 4"></a>
+    </div>
+  </section>
+  
+  <section class="content-row">
+    <h2>Películas de Drama</h2>
+    <div class="media-carousel">
+        <a href=""><img src="romance2.jpeg" alt="Película de drama 1"></a>
+        <a href=""><img src="romance1.jpg" alt="Película de drama 2"></a>
+        <a href=""><img src="romance 3.webp" alt="Película de drama 3"></a>
+        <a href=""><img src="romance 4.webp" alt="Película de drama 4"></a>
+    </div>
+  </section>
+
+  <section class="content-row">
+    <h2>Películas de Terror</h2>
+    <div class="media-carousel">
+        <a href=""><img src="terro1.jpg" alt="Película de terror 1"></a>
+        <a href=""><img src="terro2.jpg" alt="Película de terror 2"></a>
+        <a href=""><img src="terror 4.jpg" alt="Película de terror 3"></a>
+        <a href=""><img src="terror3.webp" alt="Película de terror 4"></a>
+    </div>
+  </section>
+
+  <section class="content-row" id="documentales">
+    <h2>Documentales</h2>
+    <div class="media-carousel">
+        <a href=""><img src="documental 2.jpg" alt="Documental 1"></a>
+        <a href=""><img src="documental 4.jpg" alt="Documental 2"></a>
+        <a href=""><img src="documental 3.webp" alt="Documental 3"></a>
+        <a href=""><img src="documental 1.jpg" alt="Documental 4"></a>
+    </div>
+  </section>
+
+  <script>
+    // Script para el carrusel principal
+    const track = document.querySelector('.carousel-track');
+    const slides = Array.from(track.children);
+    const indicators = Array.from(document.querySelectorAll('.carousel-indicators .indicator'));
+    
+    let slideIndex = 0;
+    let autoplayInterval;
+    const autoplayDelay = 5000;
+
+    function moveToSlide(index) {
+        const slideWidth = slides[0].offsetWidth;
+        track.style.transform = `translateX(-${slideWidth * index}px)`;
+        updateIndicators(index);
+    }
+
+    function updateIndicators(index) {
+        indicators.forEach(indicator => indicator.classList.remove('active'));
+        indicators[index].classList.add('active');
+    }
+
+    function startAutoplay() {
+        autoplayInterval = setInterval(() => {
+            slideIndex = (slideIndex + 1) % slides.length;
+            moveToSlide(slideIndex);
+        }, autoplayDelay);
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+        startAutoplay();
+    });
+
+    window.addEventListener('resize', () => {
+        moveToSlide(slideIndex);
+    });
+
+    // Script para el menú hamburguesa
+    function toggleMenu() {
+      document.getElementById("menu").classList.toggle("show");
+    }
+  </script>
+</body>
+</html>
